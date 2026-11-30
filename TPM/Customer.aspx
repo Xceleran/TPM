@@ -707,7 +707,6 @@
                         <tr>
                             <th>Tp Name</th>
                             <th>Email</th>
-                            <th>Status</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -1589,6 +1588,6 @@
         </div>
     </div>
 
-      <script src="Scripts/customer.js?v=36"></script>
+      <script src="Scripts/customer.js?v=39"></script>
     <script src="Scripts/panel-resizer.js?v=1"></script>
 </asp:Content>

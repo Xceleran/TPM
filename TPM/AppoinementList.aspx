@@ -2102,6 +2102,6 @@
             if (e.key === 'Enter') e.preventDefault();
         });
     </script>
-    <script src="Scripts/AppointmentList.js?v=32"></script>
+    <script src="Scripts/AppointmentList.js?v=38"></script>
     <script src="Scripts/panel-resizer.js?v=1"></script>
 </asp:Content>

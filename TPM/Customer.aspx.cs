@@ -542,7 +542,7 @@ namespace FSM
                 DataTable dt = new DataTable();
                 string sql = @"SELECT ServiceTypeID, ServiceName 
                                FROM tbl_ServiceType 
-                                WHERE CompanyID = @CompanyID AND (Source != 'FSM')
+                                WHERE CompanyID = @CompanyID AND (Source = 'FSM')
                                ORDER BY ServiceName";
              //   db.AddParameter("@CompanyID", companyId, SqlDbType.NVarChar);
                 //db.ExecuteParam(sql, out dt);

@@ -752,21 +752,6 @@ function loadCustomers() {
                 }
             },
             {
-                data: "StatusName",
-                name: "Status",
-                autoWidth: true,
-                render: function (data, type, row) {
-                    // Colour comes from tbl_Status.CalenderColor via LoadCustomers, same as FSM CSL,
-                    // so a company's configured status colours carry over instead of a hardcoded
-                    // class list that silently falls through on spelling drift (In-Route vs InRoute,
-                    // Cancelled vs Canceled).
-                    let statusText = data || 'N/A';
-                    if (statusText === '0') { statusText = 'Multiple'; }
-                    const bgColor = row.StatusColor || '#3b82f6';
-                    return `<span class="badge" style="background-color: ${bgColor}; color: ${getContrastColor(bgColor)}; padding: 5px 10px; font-weight: 500; font-size: 0.75rem; border-radius: 4px;">${escapeHTML(statusText)}</span>`;
-                }
-            },
-            {
                 data: null,
                 orderable: false,
                 width: "100px",
