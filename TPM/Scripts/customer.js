@@ -201,7 +201,7 @@ $(document).ready(function () {
         $('#requestDateTo').val(savedFilterState.requestTo || '');
     } else {
         var nowDate = new Date();
-        $('#requestDateFrom').val(toIsoDate(new Date(nowDate.getFullYear(), 0, 1)));
+        $('#requestDateFrom').val(toIsoDate(new Date('2010', 0, 1)));
         $('#requestDateTo').val(toIsoDate(nowDate));
     }
     $('#clearRequestDates').prop('hidden', !($('#requestDateFrom').val() || $('#requestDateTo').val()));

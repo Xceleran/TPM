@@ -129,7 +129,11 @@ namespace FSM
                     // show everything - mirrors the FSM CSL board so the list isn't cluttered with
                     // inactive appointments.
                     statusFilter.Items.Insert(0, new ListItem("Active appointments", ""));
-                    statusFilter.Items.Insert(1, new ListItem("All (incl. Closed/Canceled)", "all_inclusive"));
+                    //statusFilter.Items.Insert(1, new ListItem("All (incl. Closed/Canceled)", "all_inclusive"));
+                    ListItem item = new ListItem("All (incl. Closed/Canceled)", "all_inclusive");
+                    item.Selected = true;
+                    statusFilter.Items.Add(item);
+
                 }
             }
             catch (Exception ex)

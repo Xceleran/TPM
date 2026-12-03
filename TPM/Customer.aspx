@@ -695,7 +695,7 @@
                     </div>
                     <div class="toggle-switch">
                         <label for="hideNA" class="form-label" style="font-size: 0.8rem;">Hide Customer with No Appointments:</label>
-                        <input type="checkbox" id="hideNA" checked />
+                        <input type="checkbox" id="hideNA"  />
                     </div>
                 </div>
 
@@ -1588,6 +1588,6 @@
         </div>
     </div>
 
-      <script src="Scripts/customer.js?v=39"></script>
+      <script src="Scripts/customer.js?v=42"></script>
     <script src="Scripts/panel-resizer.js?v=1"></script>
 </asp:Content>
