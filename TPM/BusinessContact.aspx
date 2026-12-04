@@ -5,7 +5,206 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/css/bootstrap-select.css" />
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/js/bootstrap-select.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.min.css" />
     <style>
+        .bc-page .bc-table-loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 240px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+            .bc-page .bc-table-loader .spinner-border {
+                width: 2rem;
+                height: 2rem;
+                border-width: 3px;
+                color: #4d78b1;
+            }
+
+        /* ---- Modern DataTables styling (Invoices / Files & Communications) ---- */
+        .bc-page .dt-container {
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .bc-page .dt-container .dt-layout-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .bc-page .dt-container .dt-layout-table {
+            margin: 0;
+        }
+
+        .bc-page .dt-container .dt-length label,
+        .bc-page .dt-container .dt-search label {
+            margin: 0;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .bc-page .dt-container .dt-length select.dt-input {
+            height: 36px;
+            padding: 0 28px 0 12px;
+            margin-right: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background-color: #fff;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .bc-page .dt-container .dt-search input.dt-input {
+            height: 36px;
+            width: 240px;
+            max-width: 100%;
+            padding: 0 12px 0 34px;
+            margin-left: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E") no-repeat 12px center;
+            color: #334155;
+            outline: none;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+            .bc-page .dt-container .dt-input:focus {
+                border-color: #4d78b1;
+                box-shadow: 0 0 0 3px rgba(77, 120, 177, .15);
+            }
+
+        .bc-page table.dataTable {
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 10px;
+            border-collapse: separate !important;
+            border-spacing: 0;
+            overflow: hidden;
+            margin: 0 !important;
+        }
+
+            .bc-page table.dataTable > thead > tr > th {
+                background: #f8fafc;
+                color: #475569;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: .04em;
+                text-transform: uppercase;
+                padding: 12px 16px;
+                border: 0 !important;
+                border-bottom: 1px solid #e2e8f0 !important;
+            }
+
+            /* DataTables right-aligns columns it detects as numeric — keep everything left-aligned */
+            .bc-page table.dataTable th.dt-type-numeric,
+            .bc-page table.dataTable td.dt-type-numeric,
+            .bc-page table.dataTable th.dt-type-date,
+            .bc-page table.dataTable td.dt-type-date {
+                text-align: left !important;
+            }
+
+            .bc-page table.dataTable th.dt-type-numeric div.dt-column-header,
+            .bc-page table.dataTable th.dt-type-date div.dt-column-header {
+                flex-direction: row !important;
+            }
+
+            .bc-page table.dataTable > tbody > tr > td {
+                padding: 12px 16px;
+                border: 0 !important;
+                border-bottom: 1px solid #f1f5f9 !important;
+                vertical-align: middle;
+            }
+
+            .bc-page table.dataTable > tbody > tr:last-child > td {
+                border-bottom: 0 !important;
+            }
+
+            .bc-page table.dataTable.table-striped > tbody > tr:nth-of-type(odd),
+            .bc-page table.dataTable.table-striped > tbody > tr:nth-of-type(odd) > * {
+                background-color: #fff;
+                box-shadow: none !important;
+            }
+
+            .bc-page table.dataTable > tbody > tr:hover > td {
+                background-color: #f8fafc;
+            }
+
+            .bc-page table.dataTable td.dt-empty {
+                padding: 32px 16px;
+                color: #94a3b8;
+                text-align: center;
+            }
+
+        .bc-page .dt-container .dt-info {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .bc-page .dt-container .dt-paging nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .bc-page .dt-container .dt-paging .dt-paging-button {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 10px !important;
+            margin: 0 !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 8px !important;
+            background: #fff !important;
+            color: #475569 !important;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 34px;
+            cursor: pointer;
+            transition: background-color .15s, border-color .15s, color .15s;
+        }
+
+            .bc-page .dt-container .dt-paging .dt-paging-button:hover:not(.disabled):not(.current) {
+                background: #f1f5f9 !important;
+                border-color: #cbd5e1 !important;
+                color: #1e293b !important;
+            }
+
+            .bc-page .dt-container .dt-paging .dt-paging-button.current,
+            .bc-page .dt-container .dt-paging .dt-paging-button.current:hover {
+                background: #4d78b1 !important;
+                border-color: #4d78b1 !important;
+                color: #fff !important;
+            }
+
+            .bc-page .dt-container .dt-paging .dt-paging-button.disabled {
+                opacity: .45;
+                cursor: default;
+            }
+
+        .bc-page .dt-container .dt-paging .ellipsis {
+            padding: 0 6px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 576px) {
+            .bc-page .dt-container .dt-layout-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .bc-page .dt-container .dt-search input.dt-input {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 6px;
+            }
+        }
+
         .datatableButton, .dt-down-arrow {
             background-color: #4d78b1 !important; /* Green */
             color: white !important;
@@ -642,10 +841,11 @@
                 </div>
 
                         <div class="tab-pane" id="bc-invoices" role="tabpanel" aria-labelledby="bc-invoices-tab">
-                            <div class="spinner-border m-5" id="spinner_ProjectList" role="status" style="display: none;">
-                                <span class="sr-only">Loading...</span>
+                            <div class="bc-table-loader" id="spinner_ProjectList" role="status" aria-live="polite">
+                                <div class="spinner-border" aria-hidden="true"></div>
+                                <span>Loading invoices&hellip;</span>
                             </div>
-                            <div class="table-responsive">
+                            <div class="table-responsive" style="display: none;">
                                 <table id="table_ProjectList" class="table table-striped table-bordered" style="width: 100%">
                                     <thead>
                                         <tr>
@@ -665,10 +865,11 @@
                         </div>
 
                         <div class="tab-pane" id="bc-files" role="tabpanel" aria-labelledby="bc-files-tab">
-                            <div class="spinner-border m-5" id="spinner_CurrentProject" role="status" style="display: none;">
-                                <span class="sr-only">Loading...</span>
+                            <div class="bc-table-loader" id="spinner_CurrentProject" role="status" aria-live="polite">
+                                <div class="spinner-border" aria-hidden="true"></div>
+                                <span>Loading files &amp; communications&hellip;</span>
                             </div>
-                            <div class="table-responsive">
+                            <div class="table-responsive" style="display: none;">
                                 <table id="currentProjectTable" class="table table-striped table-bordered" style="width: 100%;">
                                     <thead class="thead-light">
                                         <tr>
@@ -771,6 +972,8 @@
             initializeSelectPicker();
         });
     </script>
-    <script src="Scripts/BusinessContact.js?v=14" type="text/javascript"></script>
+    <script src="https://cdn.datatables.net/2.2.2/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/3.0.2/js/dataTables.responsive.min.js"></script>
+    <script src="Scripts/BusinessContact.js?v=16" type="text/javascript"></script>
    
 </asp:Content>

@@ -284,9 +284,36 @@ function addProject() {
 var _invoiceListLoaded = false;
 var _filesCommsLoaded = false;
 
+// Show a loader in place of the table until DataTables has rendered it,
+// so the raw unstyled <table> never flashes on screen.
+function setTableLoading(tableSelector, spinnerSelector, isLoading) {
+    var $wrap = $(tableSelector).closest('.table-responsive');
+    if (isLoading) {
+        $wrap.hide();
+        $(spinnerSelector).css('display', 'flex');
+    } else {
+        $(spinnerSelector).hide();
+        $wrap.show();
+    }
+}
+
+// Render an empty DataTable with a message (used for errors) so it keeps the same styling.
+function renderEmptyDataTable(tableSelector, columns, message) {
+    if ($.fn.DataTable.isDataTable(tableSelector)) {
+        $(tableSelector).DataTable().destroy();
+    }
+    $(tableSelector).DataTable({
+        data: [],
+        columns: columns,
+        destroy: true,
+        language: { emptyTable: message }
+    });
+}
+
 function LoadProjectList() {
     var customerId = getBusinessCustomerId();
     if (!customerId || customerId === '0') {
+        setTableLoading('#table_ProjectList', '#spinner_ProjectList', false);
         $('#table_ProjectList tbody').html('<tr><td colspan="5" class="text-center text-muted">Save the business contact to load invoices.</td></tr>');
         return false;
     }
@@ -301,10 +328,10 @@ function LoadProjectList() {
         url: 'BusinessContact.aspx/GetBusinessInvoiceList',
         data: JSON.stringify({ customerId: customerId }),
         beforeSend: function () {
-            $('#spinner_ProjectList').show();
+            setTableLoading('#table_ProjectList', '#spinner_ProjectList', true);
         },
         success: function (response) {
-            $('#spinner_ProjectList').hide();
+            setTableLoading('#table_ProjectList', '#spinner_ProjectList', false);
             var payload = response.d || response;
             var rows = (payload && payload.data) ? payload.data : [];
 
@@ -329,8 +356,14 @@ function LoadProjectList() {
             _invoiceListLoaded = true;
         },
         error: function (xhr) {
-            $('#spinner_ProjectList').hide();
-            $('#table_ProjectList tbody').html('<tr><td colspan="5" class="text-center text-danger">Error loading invoices.</td></tr>');
+            setTableLoading('#table_ProjectList', '#spinner_ProjectList', false);
+            renderEmptyDataTable('#table_ProjectList', [
+                { data: 'number', title: 'Number' },
+                { data: 'type', title: 'Type' },
+                { data: 'date', title: 'Date' },
+                { data: 'total', title: 'Total' },
+                { data: 'due', title: 'Due' }
+            ], 'Error loading invoices. Please try again.');
             console.error(xhr.responseText);
         }
     });
@@ -340,6 +373,7 @@ function LoadProjectList() {
 function LoadCurrentProject() {
     var customerId = getBusinessCustomerId();
     if (!customerId || customerId === '0') {
+        setTableLoading('#currentProjectTable', '#spinner_CurrentProject', false);
         $('#currentProjectTable tbody').html('<tr><td colspan="5" class="text-center text-muted">Save the business contact to load files and communications.</td></tr>');
         return false;
     }
@@ -354,10 +388,10 @@ function LoadCurrentProject() {
         url: 'BusinessContact.aspx/GetBusinessFilesAndCommunications',
         data: JSON.stringify({ customerId: customerId }),
         beforeSend: function () {
-            $('#spinner_CurrentProject').show();
+            setTableLoading('#currentProjectTable', '#spinner_CurrentProject', true);
         },
         success: function (response) {
-            $('#spinner_CurrentProject').hide();
+            setTableLoading('#currentProjectTable', '#spinner_CurrentProject', false);
             var payload = response.d || response;
             var rows = (payload && payload.data) ? payload.data : [];
 
@@ -383,8 +417,14 @@ function LoadCurrentProject() {
             _filesCommsLoaded = true;
         },
         error: function (xhr) {
-            $('#spinner_CurrentProject').hide();
-            $('#currentProjectTable tbody').html('<tr><td colspan="5" class="text-center text-danger">Error loading files and communications.</td></tr>');
+            setTableLoading('#currentProjectTable', '#spinner_CurrentProject', false);
+            renderEmptyDataTable('#currentProjectTable', [
+                { data: 'kind', title: 'Kind' },
+                { data: 'title', title: 'Title' },
+                { data: 'detail', title: 'Detail' },
+                { data: 'eventDate', title: 'Date' },
+                { data: 'status', title: 'Status' }
+            ], 'Error loading files and communications. Please try again.');
             console.error(xhr.responseText);
         }
     });

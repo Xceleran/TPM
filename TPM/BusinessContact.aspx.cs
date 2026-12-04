@@ -632,8 +632,8 @@ namespace TPM
                                 number = r["Number"]?.ToString() ?? "",
                                 type = r["Type"]?.ToString() ?? "",
                                 date = r["InvoiceDate"]?.ToString() ?? "",
-                                total = string.Format("{0:N2}", Convert.ToDecimal(r["Total"] ?? 0)),
-                                due = string.Format("{0:N2}", Convert.ToDecimal(r["Due"] ?? 0)),
+                                total = string.Format("{0:N2}", r["Total"] == DBNull.Value ? 0m : Convert.ToDecimal(r["Total"])),
+                                due = string.Format("{0:N2}", r["Due"] == DBNull.Value ? 0m : Convert.ToDecimal(r["Due"])),
                                 appointmentId = r["AppointmentId"]?.ToString() ?? ""
                             });
                         }
